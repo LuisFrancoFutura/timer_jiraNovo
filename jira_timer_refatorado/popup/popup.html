@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jira Timers</title>
+    <link rel="stylesheet" type="text/css" href="popup.css">
+    <meta charset="UTF-8">
+</head>
+<body style="width: 320px; min-height: 400px; margin: 0; padding: 10px; font-family: sans-serif;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h2 style="margin:0; font-size:16px;">Jira Timers</h2>
+        <button id="popup-theme-toggle" class="action-button" style="background:none; border:1px solid #ccc; color:#555;">🌙</button>
+    </div>
+
+    <div id="timers-view">
+        <ul id="timers-list" style="list-style:none; padding:0; margin:0;"></ul>
+        <div id="no-timers-message" style="display:none; text-align:center; color:#666; padding:20px;">Nenhum timer ativo.</div>
+        
+        <button id="refresh-button" class="action-button full-width" style="margin-top:10px;">Atualizar</button>
+        <hr style="border:0; border-top:1px solid #eee; margin:10px 0;">
+        <button id="go-to-templates-button" class="action-button full-width">Gerenciar Templates</button>
+    </div>
+
+    <div id="templates-view" style="display: none;">
+        <div class="template-form" style="background:#f4f5f7; padding:10px; border-radius:4px; margin-bottom:10px;">
+            <input type="text" id="template-name" placeholder="Nome (ex: Daily)" style="width:90%; margin-bottom:5px; padding:5px;">
+            <div style="display:flex; gap:5px; margin-bottom:5px;">
+                <input type="number" id="template-hours" placeholder="H" value="0" min="0" style="width:30%">
+                <input type="number" id="template-minutes" placeholder="M" value="0" min="0" style="width:30%">
+                <input type="number" id="template-seconds" placeholder="S" value="0" min="0" style="width:30%">
+            </div>
+            <button id="save-template-button" class="action-button full-width" style="background:#0052cc; color:white;">Salvar Template</button>
+        </div>
+        
+        <ul id="templates-list-popup" style="list-style:none; padding:0;"></ul>
+        <div id="no-templates-message-tpl-popup" style="display:none; text-align:center; color:#666;">Sem templates.</div>
+
+        <hr style="border:0; border-top:1px solid #eee; margin:10px 0;">
+        <button id="back-to-timers-button" class="action-button full-width">Voltar</button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
